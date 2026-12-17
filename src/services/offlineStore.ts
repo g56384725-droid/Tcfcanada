@@ -117,7 +117,7 @@ async function hashPassword(password: string, saltHex?: string): Promise<{ hash:
 export const DEMO_USER: UserAccount = {
   id: 'demo-candidate',
   name: 'Camille Tremblay',
-  email: 'camille.tremblay@captcf.ca',
+  email: 'camille.tremblay@prepatcf.ca',
   targetNclc: 8,
   createdAt: '2026-11-10T09:00:00.000Z',
   isDemo: true,
@@ -359,7 +359,7 @@ export async function exportUserProgressJSON(userId: string): Promise<string> {
   return JSON.stringify(
     {
       exportedAt: new Date().toISOString(),
-      app: 'CapTCF Canada',
+      app: 'PrépaTCF Canada',
       user: user ? { name: user.name, email: user.email, targetNclc: user.targetNclc } : null,
       attempts,
     },

@@ -505,7 +505,7 @@ export default function App() {
 
       <footer className="border-t border-slate-200 bg-white py-6 text-xs text-slate-500 dark:border-slate-800 dark:bg-slate-950 dark:text-slate-400">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
-          <span>CapTCF Canada — Simulation et préparation aux épreuves du TCF Canada</span>
+          <span>PrépaTCF Canada — Simulation et préparation aux épreuves du TCF Canada</span>
           <div className="flex items-center gap-4">
             <button
               type="button"

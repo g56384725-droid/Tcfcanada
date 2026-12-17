@@ -1,5 +1,5 @@
 {
-  "name": "CapTCF Canada",
+  "name": "PrépaTCF Canada",
   "description": "Simulateur complet de l'examen TCF Canada avec chronomètre officiel, tests blancs CO/CE/EE/EO, correction détaillée NCLC et mode hors-ligne.",
   "requestFramePermissions": ["microphone"],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]

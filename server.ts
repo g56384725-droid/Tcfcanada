@@ -295,7 +295,7 @@ async function startServer() {
   }
 
   app.listen(PORT, '0.0.0.0', () => {
-    console.log(`CapTCF Canada server listening on http://0.0.0.0:${PORT}`);
+    console.log(`PrépaTCF Canada server listening on http://0.0.0.0:${PORT}`);
   });
 }
 
