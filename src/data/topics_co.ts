@@ -1,0 +1,336 @@
+import type { MCQQuestion, TopicChallenge } from '../types/tcf';
+import { SERIES_1_CO } from './series1_co';
+import { SERIES_2_AND_3 } from './series2_3';
+import { EXTRA_CO_QUESTIONS } from './extra_co_questions';
+import { assembleFullTcfPaper } from './fullExamBuilder';
+
+function pickFromSeries(ids: string[]): MCQQuestion[] {
+  return ids
+    .map((id) => SERIES_1_CO.find((q) => q.id === id))
+    .filter((q): q is MCQQuestion => Boolean(q));
+}
+
+const CUSTOM_TOPIC_CO_BANK: Record<number, MCQQuestion[]> = {
+  1: [
+    ...pickFromSeries(['s1-co-7', 's1-co-18']),
+    {
+      id: 't-co-1-3',
+      number: 3,
+      level: 'A2',
+      weight: 1,
+      category: 'Logement',
+      audioVoice: 'Zephyr',
+      audioStyle: 'Gardienne d’immeuble bienveillante',
+      audioScript: 'Bonjour, je vous rappelle que le ramassage des objets encombrants a lieu uniquement le premier lundi du mois. Merci de ne pas déposer vos vieux meubles dans le hall d’entrée.',
+      prompt: 'Où et quand faut-il éviter de laisser de vieux meubles ?',
+      options: ['Sur le trottoir le premier lundi', 'Dans le hall de l’immeuble', 'Au sous-sol le dimanche soir', 'Dans le local à vélos'],
+      correctIndex: 1,
+      explanation: 'Elle demande de « ne pas déposer vos vieux meubles dans le hall d’entrée ».',
+    },
+    {
+      id: 't-co-1-4',
+      number: 4,
+      level: 'B1',
+      weight: 2,
+      category: 'Logement',
+      audioVoice: 'Puck',
+      audioStyle: 'Locataire expliquant sa situation au téléphone',
+      audioScript: 'Comme je pars en stage à Vancouver pendant quatre mois, je cherche quelqu’un pour reprendre mon studio temporairement. Le propriétaire a déjà donné son accord écrit, mais l’assurance habitation reste obligatoire.',
+      prompt: 'Quelle condition est exigée pour cette sous-location ?',
+      options: ['Acheter des meubles neufs', 'Souscrire une assurance habitation', 'Payer douze mois d’avance', 'Changer la serrure de la porte'],
+      correctIndex: 1,
+      explanation: 'Il précise que « l’assurance habitation reste obligatoire ».',
+    },
+    {
+      id: 't-co-1-5',
+      number: 5,
+      level: 'B2',
+      weight: 2,
+      category: 'Logement',
+      audioVoice: 'Charon',
+      audioStyle: 'Chroniqueur immobilier',
+      audioScript: 'Les logements coopératifs offrent une stabilité précieuse face à la flambée des loyers, mais leur liste d’attente dépasse parfois trois ans dans les quartiers centraux, obligeant les ménages à s’y inscrire bien avant leur déménagement.',
+      prompt: 'Quel inconvénient majeur présentent les coopératives d’habitation ?',
+      options: ['Des loyers plus chers que le marché privé', 'Des délais d’attente très longs pour obtenir une place', 'L’interdiction d’y vivre avec des enfants', 'L’absence de transports à proximité'],
+      correctIndex: 1,
+      explanation: 'La « liste d’attente dépasse parfois trois ans dans les quartiers centraux ».',
+    },
+  ],
+  2: pickFromSeries(['s1-co-2', 's1-co-3', 's1-co-6', 's1-co-12', 's1-co-14']),
+  3: [
+    ...pickFromSeries(['s1-co-11', 's1-co-21']),
+    {
+      id: 't-co-3-3',
+      number: 3,
+      level: 'B1',
+      weight: 2,
+      category: 'Administration',
+      audioVoice: 'Kore',
+      audioStyle: 'Préposée administrative claire',
+      audioScript: 'Lors de votre première demande de carte d’assurance maladie, un délai de carence de trois mois peut s’appliquer selon votre pays de provenance. Pensez donc à conserver une assurance privée durant cette période.',
+      prompt: 'Pourquoi recommande-t-on une assurance privée au début ?',
+      options: [
+        'La carte publique ne couvre jamais les médicaments',
+        'Il peut y avoir une attente de trois mois avant l’activation de la couverture publique',
+        'L’hôpital exige toujours un passeport canadien',
+        'Les cliniques ferment pendant les trois premiers mois de l’année',
+      ],
+      correctIndex: 1,
+      explanation: 'Un « délai de carence de trois mois peut s’appliquer » au début.',
+    },
+    {
+      id: 't-co-3-4',
+      number: 4,
+      level: 'B2',
+      weight: 2,
+      category: 'Administration',
+      audioVoice: 'Fenrir',
+      audioStyle: 'Conseiller fiscal pédagogique',
+      audioScript: 'Même si vous n’avez perçu aucun revenu au Canada au cours de votre première année d’arrivée, produire une déclaration de revenus vous permet d’accéder aux crédits d’impôt pour la TPS et aux allocations familiales.',
+      prompt: 'Quel intérêt y a-t-il à déclarer ses impôts même sans revenu ?',
+      options: [
+        'Éviter de payer un loyer municipal',
+        'Recevoir certaines aides et crédits fiscaux publics',
+        'Obtenir automatiquement un permis de conduire',
+        'Prolonger la validité de son passeport',
+      ],
+      correctIndex: 1,
+      explanation: 'Cela donne accès « aux crédits d’impôt pour la TPS et aux allocations familiales ».',
+    },
+    {
+      id: 't-co-3-5',
+      number: 5,
+      level: 'C1',
+      weight: 3,
+      category: 'Administration numérique',
+      audioVoice: 'Kore',
+      audioStyle: 'Rapporteur public',
+      audioScript: 'Dématérialiser l’intégralité des démarches sociales crée une fracture silencieuse : les citoyens les plus vulnérables renoncent parfois à leurs droits faute d’équipement ou d’accompagnement humain.',
+      prompt: 'Quelle conséquence dénonce l’oratrice ?',
+      options: [
+        'Une baisse des impôts locaux',
+        'Le non-recours aux droits par les personnes éloignées du numérique',
+        'La surcharge des guichets postaux traditionnels',
+        'L’allongement des vacances des fonctionnaires',
+      ],
+      correctIndex: 1,
+      explanation: 'Certains renoncent à leurs droits « faute d’équipement ou d’accompagnement humain ».',
+    },
+  ],
+  4: pickFromSeries(['s1-co-13', 's1-co-20', 's1-co-23', 's1-co-29', 's1-co-31']),
+  5: [
+    ...pickFromSeries(['s1-co-5', 's1-co-10', 's1-co-22', 's1-co-36']),
+    {
+      id: 't-co-5-5',
+      number: 5,
+      level: 'B2',
+      weight: 2,
+      category: 'Santé',
+      audioVoice: 'Zephyr',
+      audioStyle: 'Médecin en chronique matinale',
+      audioScript: 'Rattraper ses heures de sommeil le week-end en dormant jusqu’à midi soulage momentanément la fatigue, mais décale l’horloge biologique et rend le réveil du lundi encore plus pénible.',
+      prompt: 'Quel effet négatif ont les grasses matinées prolongées le week-end ?',
+      options: [
+        'Elles provoquent des maux de gorge chroniques',
+        'Elles dérèglent le rythme naturel pour la reprise de la semaine',
+        'Elles suppriment totalement le besoin de dormir la semaine suivante',
+        'Elles augmentent l’appétit uniquement le mardi matin',
+      ],
+      correctIndex: 1,
+      explanation: 'Dormir tard le week-end « décale l’horloge biologique » et complique le lundi matin.',
+    },
+  ],
+  6: pickFromSeries(['s1-co-1', 's1-co-4', 's1-co-8', 's1-co-16', 's1-co-28']),
+  7: [
+    ...pickFromSeries(['s1-co-9', 's1-co-15', 's1-co-26', 's1-co-35']),
+    {
+      id: 't-co-7-5',
+      number: 5,
+      level: 'B1',
+      weight: 2,
+      category: 'Éducation',
+      audioVoice: 'Charon',
+      audioStyle: 'Doyen accueillant de nouveaux étudiants',
+      audioScript: 'Le programme de mentorat associe chaque étudiant international à un étudiant de deuxième cycle pour ses trois premiers mois, afin de faciliter autant les choix de cours que la compréhension des codes universitaires.',
+      prompt: 'Quel est le rôle du mentor dans ce programme ?',
+      options: [
+        'Corriger les examens finaux à la place des professeurs',
+        'Accompagner l’intégration académique et pratique du nouvel étudiant',
+        'Payer les droits d’inscription du premier trimestre',
+        'Héberger obligatoirement l’étudiant chez lui',
+      ],
+      correctIndex: 1,
+      explanation: 'Le mentor aide pour « les choix de cours » et « la compréhension des codes universitaires ».',
+    },
+  ],
+  8: [
+    ...pickFromSeries(['s1-co-17', 's1-co-25', 's1-co-30', 's1-co-34']),
+    {
+      id: 't-co-8-5',
+      number: 5,
+      level: 'B2',
+      weight: 2,
+      category: 'Écologie',
+      audioVoice: 'Charon',
+      audioStyle: 'Biologiste en reportage',
+      audioScript: 'Réintroduire des haies champêtres entre les parcelles agricoles abrite des oiseaux et des insectes auxiliaires qui régulent naturellement les ravageurs, réduisant d’autant le recours aux pesticides chimiques.',
+      prompt: 'Quel avantage agricole apportent ces haies ?',
+      options: [
+        'Elles augmentent le besoin en engrais chimiques',
+        'Elles favorisent des espèces utiles qui protègent les cultures',
+        'Elles empêchent l’absorption de la pluie',
+        'Elles remplacent les tracteurs',
+      ],
+      correctIndex: 1,
+      explanation: 'Les oiseaux et insectes abrités « régulent naturellement les ravageurs ».',
+    },
+  ],
+  9: [
+    ...pickFromSeries(['s1-co-19', 's1-co-27', 's1-co-33', 's1-co-39']),
+    {
+      id: 't-co-9-5',
+      number: 5,
+      level: 'B2',
+      weight: 2,
+      category: 'Culture',
+      audioVoice: 'Zephyr',
+      audioStyle: 'Conservatrice de musée passionnée',
+      audioScript: 'Plutôt que d’aligner des vitrines muettes, notre nouvelle exposition invite les visiteurs à écouter des témoignages sonores d’anciens ouvriers du quartier, redonnant une voix humaine aux objets exposés.',
+      prompt: 'Quelle approche privilégie cette exposition ?',
+      options: [
+        'L’interdiction de toute médiation sonore dans les salles',
+        'L’association d’objets historiques et de récits humains vécus',
+        'La vente aux enchères des pièces de la collection',
+        'L’accès réservé uniquement aux historiens diplômés',
+      ],
+      correctIndex: 1,
+      explanation: 'Les témoignages sonores « redonnent une voix humaine aux objets exposés ».',
+    },
+  ],
+  10: [
+    ...pickFromSeries(['s1-co-24', 's1-co-32', 's1-co-37', 's1-co-38']),
+    {
+      id: 't-co-10-5',
+      number: 5,
+      level: 'C2',
+      weight: 3,
+      category: 'Société',
+      audioVoice: 'Fenrir',
+      audioStyle: 'Essayiste posé et analytique',
+      audioScript: 'Ce que l’on nomme un peu vite la « fatigue informationnelle » ne tient pas à la quantité brute de connaissances disponibles, mais à la confusion entretenue entre l’urgence émotionnelle de l’instant et l’importance réelle d’un événement sur la durée.',
+      prompt: 'Quelle est la cause profonde de la fatigue informationnelle selon l’orateur ?',
+      options: [
+        'L’incapacité des réseaux à diffuser des vidéos',
+        'La mise sur le même plan de l’émotion immédiate et des enjeux de fond',
+        'Le manque d’actualités internationales',
+        'Le refus du public de lire la presse',
+      ],
+      correctIndex: 1,
+      explanation: 'Elle résulte de la confusion entre « l’urgence émotionnelle de l’instant et l’importance réelle ».',
+    },
+  ],
+};
+
+const ALL_CO_POOL: MCQQuestion[] = [
+  ...EXTRA_CO_QUESTIONS,
+  ...Object.values(CUSTOM_TOPIC_CO_BANK).flat(),
+  ...SERIES_2_AND_3.flatMap((s) => s.coQuestions),
+  ...SERIES_1_CO,
+];
+
+const TOPIC_META: Array<{
+  topicNumber: number;
+  title: string;
+  theme: string;
+  description: string;
+  preferredCategories: string[];
+}> = [
+  {
+    topicNumber: 1,
+    title: 'Logement, bail & vie de quartier',
+    theme: 'Habitat & Installation',
+    description: 'Examen complet (39 questions A1–C2) axé sur le logement, les baux, la copropriété et l’urbanisme.',
+    preferredCategories: ['logement', 'urbanisme'],
+  },
+  {
+    topicNumber: 2,
+    title: 'Transports, mobilité & météo hivernale',
+    theme: 'Déplacements',
+    description: 'Examen complet (39 questions A1–C2) axé sur les transports, gares, mobilité douce et météo.',
+    preferredCategories: ['transport', 'météo', 'voyage', 'radio'],
+  },
+  {
+    topicNumber: 3,
+    title: 'Démarches administratives & Service Canada',
+    theme: 'Administration & Citoyenneté',
+    description: 'Examen complet (39 questions A1–C2) axé sur les démarches officielles, banques et services publics.',
+    preferredCategories: ['administration', 'service', 'banque', 'politique'],
+  },
+  {
+    topicNumber: 4,
+    title: 'Emploi, entretiens & droit du travail',
+    theme: 'Vie professionnelle',
+    description: 'Examen complet (39 questions A1–C2) axé sur l’embauche, le télétravail, la formation et le droit social.',
+    preferredCategories: ['emploi', 'travail', 'télétravail', 'management', 'bureau', 'marché', 'immigration'],
+  },
+  {
+    topicNumber: 5,
+    title: 'Santé, clinique & bien-être',
+    theme: 'Santé publique',
+    description: 'Examen complet (39 questions A1–C2) axé sur la santé, le 811, la pharmacie et la prévention.',
+    preferredCategories: ['santé', 'rendez-vous', 'journalisme'],
+  },
+  {
+    topicNumber: 6,
+    title: 'Commerce, achats & droits des consommateurs',
+    theme: 'Consommation',
+    description: 'Examen complet (39 questions A1–C2) axé sur les commerces, garanties, restauration et consommation durable.',
+    preferredCategories: ['commerce', 'achats', 'consommation', 'restauration', 'vie quotidienne'],
+  },
+  {
+    topicNumber: 7,
+    title: 'Éducation, université & francisation',
+    theme: 'Formation & Apprentissage',
+    description: 'Examen complet (39 questions A1–C2) axé sur les campus, l’IA éducative, les bibliothèques et la langue.',
+    preferredCategories: ['éducation', 'formation', 'linguistique', 'numérique', 'loisirs'],
+  },
+  {
+    topicNumber: 8,
+    title: 'Environnement, climat & transition écologique',
+    theme: 'Écologie & Territoire',
+    description: 'Examen complet (39 questions A1–C2) axé sur l’écologie, le climat, les ressources et l’aménagement durable.',
+    preferredCategories: ['écologie', 'environnement', 'sciences', 'climat'],
+  },
+  {
+    topicNumber: 9,
+    title: 'Culture, cinéma, festivals & patrimoine',
+    theme: 'Arts & Culture',
+    description: 'Examen complet (39 questions A1–C2) axé sur le cinéma, les musées, le patrimoine et la littérature.',
+    preferredCategories: ['culture', 'patrimoine', 'littérature', 'médias'],
+  },
+  {
+    topicNumber: 10,
+    title: 'Débats de société, éthique & niveau C1–C2',
+    theme: 'Idées & Analyse avancée',
+    description: 'Examen complet (39 questions A1–C2) axé sur la gouvernance, l’éthique numérique et les débats de société.',
+    preferredCategories: ['société', 'débat', 'philosophie', 'épistémologie', 'essai'],
+  },
+];
+
+export const CO_TOPICS: TopicChallenge[] = TOPIC_META.map((meta) => ({
+  id: `co-topic-${meta.topicNumber}`,
+  section: 'CO',
+  topicNumber: meta.topicNumber,
+  title: meta.title,
+  theme: meta.theme,
+  levelRange: 'A1 – C2 · Complet',
+  estimatedMinutes: 35,
+  description: meta.description,
+  coQuestions: assembleFullTcfPaper(
+    `co-topic-${meta.topicNumber}`,
+    CUSTOM_TOPIC_CO_BANK[meta.topicNumber] || [],
+    ALL_CO_POOL,
+    meta.topicNumber * 11,
+    meta.preferredCategories,
+  ),
+}));
